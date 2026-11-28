@@ -14,7 +14,7 @@
     <link rel="canonical" href="https://nexiteai.in/" />
 
     <!-- Google Search Console Verification Meta -->
-   <meta name="google-site-verification" content="Bv53NvxlVGgX9EKr0WEgvFZ_qYw3b8ypqH0JO3RiPMk" />
+    <meta name="google-site-verification" content="Bv53NvxlVGgX9EKr0WEgvFZ_qYw3b8ypqH0JO3RiPMk" />
     <!-- 🚀 OPEN GRAPH FOR NORMAL SHARE (Professional Banner) 🚀 -->
     <meta property="og:title" content="Nexite AI — AI-Powered Image Studio">
     <meta property="og:description" content="Nexite AI is an AI-powered image studio with powerful tools to remove backgrounds, edit, compress, convert and enhance images online.">
@@ -72,21 +72,32 @@
         .glass { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,0,0,0.05); }
         input[type=range] { accent-color: #3b82f6; }
         .modal-transition { transition: opacity 0.3s ease, transform 0.3s ease; }
+        @keyframes nexitePulseGlow {
+            0%, 100% { box-shadow: 0 4px 18px rgba(37, 99, 235, 0.12); }
+            50% { box-shadow: 0 8px 26px rgba(234, 179, 8, 0.28); }
+        }
+        .campaign-glow { animation: nexitePulseGlow 3.2s ease-in-out infinite; }
     </style>
 </head>
 <body class="bg-gray-50 text-gray-900 font-sans antialiased relative overflow-x-hidden">
 
     <!-- Navbar -->
-    <nav class="fixed w-full z-40 glass px-6 py-4 flex justify-between items-center shadow-sm">
-        <div class="text-2xl font-extrabold flex items-center gap-3 text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 cursor-pointer">
+    <nav class="fixed w-full z-40 glass px-4 md:px-6 py-4 flex justify-between items-center shadow-sm">
+        <div class="text-xl md:text-2xl font-extrabold flex items-center gap-2.5 md:gap-3 text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 cursor-pointer">
             <img src="7335_2.webp" alt="Nexite AI Logo" class="h-8 md:h-10 w-auto object-contain">
             Nexite AI
         </div>
         
-        <div class="flex items-center gap-4" id="navAuthArea">
-            <button onclick="window.showAuthModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-full font-bold transition text-sm shadow-md">
-                Login / Sign Up
-            </button>
+        <div class="flex items-center gap-2 md:gap-4">
+            <a href="refer.html" class="flex items-center gap-1.5 bg-gradient-to-r from-yellow-400 to-orange-500 hover:from-yellow-500 hover:to-orange-600 text-black px-3 md:px-4 py-1.5 rounded-full font-extrabold text-xs md:text-sm shadow-sm transition transform hover:scale-105">
+                <i class="fas fa-trophy"></i>
+                <span>Top 100</span>
+            </a>
+            <div class="flex items-center gap-3 md:gap-4" id="navAuthArea">
+                <button onclick="window.showAuthModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 md:px-5 py-2 rounded-full font-bold transition text-xs md:text-sm shadow-md">
+                    Login / Sign Up
+                </button>
+            </div>
         </div>
     </nav>
 
@@ -201,7 +212,7 @@
     </div>
 
     <!-- Pricing Section -->
-    <div id="pricingSection" class="py-20 bg-gray-50 border-t border-gray-200">
+    <div id="pricingSection" class="pt-20 pb-10 bg-gray-50 border-t border-gray-200">
         <div class="max-w-md mx-auto px-4">
             <div class="bg-gradient-to-b from-white to-gray-50 rounded-3xl p-10 border-2 border-yellow-400 shadow-[0_0_40px_rgba(234,179,8,0.15)] relative transform hover:-translate-y-2 transition duration-300 text-center">
                 <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-yellow-400 text-black font-extrabold px-6 py-1 rounded-full text-sm shadow-md">PREMIUM PRO</div>
@@ -214,6 +225,31 @@
                 </ul>
                 <button onclick="window.handleProUpgrade()" class="w-full bg-gradient-to-r from-yellow-400 to-orange-500 text-black py-4 rounded-xl font-extrabold shadow-lg text-lg hover:scale-105 transition">Subscribe Securely</button>
             </div>
+        </div>
+    </div>
+
+    <!-- NEXITE TOP 100 Campaign Banner (Just Below Premium Pro Card) -->
+    <div class="pb-16 pt-4 px-4 bg-gray-50">
+        <div class="max-w-4xl mx-auto">
+            <a href="refer.html" class="campaign-glow group block bg-white border-2 border-yellow-300 hover:border-blue-400 rounded-3xl p-5 md:px-7 md:py-6 transition duration-300 text-left">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4 text-center sm:text-left">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-yellow-400 to-orange-500 text-black flex items-center justify-center text-2xl shadow-md shrink-0 group-hover:scale-105 transition">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
+                                <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-600 border border-blue-100">Official Challenge</span>
+                                <h2 class="text-lg md:text-xl font-extrabold text-gray-900">🏆 NEXITE TOP 100</h2>
+                            </div>
+                            <p class="text-xs md:text-sm text-gray-600 font-medium mt-1">Invite friends and participate in our referral challenge.</p>
+                        </div>
+                    </div>
+                    <span class="shrink-0 bg-gradient-to-r from-blue-600 to-purple-600 group-hover:from-blue-700 group-hover:to-purple-700 text-white px-6 py-3 rounded-xl font-extrabold text-xs md:text-sm shadow-md transition flex items-center gap-2">
+                        JOIN THE CHALLENGE <i class="fas fa-arrow-right group-hover:translate-x-1 transition"></i>
+                    </span>
+                </div>
+            </a>
         </div>
     </div>
 
@@ -316,7 +352,7 @@
     </div>
 
     <!-- ================= HOW IT WORKS ================= -->
-    <div class="py-16 bg-white border-t border-gray-200 mt-10" id="how-it-works">
+    <div class="py-16 bg-white border-t border-gray-200" id="how-it-works">
         <div class="max-w-6xl mx-auto px-4 text-center">
             <span class="bg-gradient-to-r from-blue-600 to-purple-600 text-transparent bg-clip-text font-extrabold text-sm uppercase tracking-wider">Quick & Easy</span>
             <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mt-2 mb-12">Edit Images in 3 Simple Steps</h2>
@@ -338,7 +374,7 @@
 
                 <!-- Step 3 -->
                 <div class="flex-1 max-w-xs relative">
-                    <div class="w-16 h-16 bg-green-50 text-white rounded-2xl flex items-center justify-center text-2xl font-extrabold mx-auto mb-6 shadow-lg relative transform hover:-translate-y-2 transition duration-300">3</div>
+                    <div class="w-16 h-16 bg-green-600 text-white rounded-2xl flex items-center justify-center text-2xl font-extrabold mx-auto mb-6 shadow-lg relative transform hover:-translate-y-2 transition duration-300">3</div>
                     <h3 class="text-xl font-bold mb-2 text-gray-900">Download Result</h3>
                     <p class="text-gray-500 text-sm font-medium">Instantly download your high-quality, processed image directly to your device.</p>
                 </div>
@@ -446,6 +482,7 @@
             </div>
             
             <div class="flex flex-wrap justify-center gap-4 md:gap-8 text-sm font-medium text-gray-600">
+                <a href="refer.html" class="hover:text-blue-600 transition font-bold text-blue-600">Top 100 Campaign</a>
                 <a href="about.html" class="hover:text-blue-600 transition">About</a>
                 <a href="privacy.html" class="hover:text-blue-600 transition">Privacy Policy</a>
                 <a href="terms.html" class="hover:text-blue-600 transition">Terms & Conditions</a>
@@ -461,7 +498,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getAuth, GoogleAuthProvider, signInWithPopup, RecaptchaVerifier, signInWithPhoneNumber, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { getFirestore, doc, setDoc, getDoc, updateDoc, increment, collection, query, orderBy, limit, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, doc, setDoc, getDoc, updateDoc, increment, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
         import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics.js";
 
         const firebaseConfig = {
@@ -502,10 +539,114 @@
 
         const googleProvider = new GoogleAuthProvider();
 
+        // Capture & Persist ?ref= code (localStorage + Cookie)
         const urlParams = new URLSearchParams(window.location.search);
-        const refCode = urlParams.get('ref');
-        if(refCode) {
-            localStorage.setItem('referred_by', refCode);
+        const refCodeParam = (urlParams.get('ref') || '').trim();
+        if (refCodeParam && /^[A-Za-z0-9_-]{4,40}$/.test(refCodeParam)) {
+            localStorage.setItem('referred_by', refCodeParam);
+            document.cookie = `nexite_ref=${encodeURIComponent(refCodeParam)}; path=/; max-age=2592000; SameSite=Lax`;
+        }
+
+        function getStoredRefCode() {
+            const ls = localStorage.getItem('referred_by');
+            if (ls) return ls;
+            const m = document.cookie.match(/(?:^|;\s*)nexite_ref=([^;]+)/);
+            return m ? decodeURIComponent(m[1]) : null;
+        }
+
+        function makeReferralCode(uid) {
+            let hash = 0;
+            for (let i = 0; i < uid.length; i++) {
+                hash = ((hash << 5) - hash) + uid.charCodeAt(i);
+                hash |= 0;
+            }
+            const part = Math.abs(hash).toString(36).toUpperCase().padStart(5, 'X').slice(0, 5);
+            return `NX${part}${uid.slice(0, 2).toUpperCase()}`;
+        }
+
+        // Safely register pending referral (blocks self-referral & duplicates)
+        async function lockReferralAttribution(user, displayName) {
+            try {
+                const rawRef = getStoredRefCode();
+                if (!rawRef) return;
+
+                let referrerUid = null;
+                let referrerCode = rawRef;
+                const codeSnap = await getDoc(doc(db, "referralCodes", rawRef.toUpperCase()));
+                if (codeSnap.exists()) {
+                    referrerUid = codeSnap.data().uid;
+                    referrerCode = rawRef.toUpperCase();
+                } else {
+                    const directSnap = await getDoc(doc(db, "users", rawRef));
+                    if (directSnap.exists()) referrerUid = rawRef;
+                }
+
+                // Prevent self-referral
+                if (!referrerUid || referrerUid === user.uid) {
+                    localStorage.removeItem('referred_by');
+                    document.cookie = 'nexite_ref=; path=/; max-age=0';
+                    return;
+                }
+
+                // Check campaign status
+                const cfgSnap = await getDoc(doc(db, "campaignConfig", "top100"));
+                const cfg = cfgSnap.exists() ? cfgSnap.data() : { enabled: true, qualifyingCriteria: 'first_tool_use' };
+                if (cfg.enabled === false) return;
+
+                // One referral doc per referred user UID (prevents duplicate claims)
+                const refDocRef = doc(db, "referrals", user.uid);
+                const existingRef = await getDoc(refDocRef);
+                if (!existingRef.exists()) {
+                    await setDoc(refDocRef, {
+                        referrerUid,
+                        referrerCode,
+                        referredUid: user.uid,
+                        referredName: displayName || user.displayName || 'Nexite User',
+                        referredEmail: user.email || user.phoneNumber || '',
+                        status: 'pending',
+                        createdAt: serverTimestamp(),
+                        qualifiedAt: null
+                    });
+                    await updateDoc(doc(db, "users", referrerUid), {
+                        pendingReferrals: increment(1)
+                    }).catch(() => {});
+
+                    if (cfg.qualifyingCriteria === 'verified_signup') {
+                        await qualifyMyPendingReferral(user.uid);
+                    }
+                }
+                localStorage.removeItem('referred_by');
+                document.cookie = 'nexite_ref=; path=/; max-age=0';
+            } catch (e) { console.warn("Referral attribution note:", e); }
+        }
+
+        // Qualify referral once user completes their first AI tool usage
+        async function qualifyMyPendingReferral(uid) {
+            try {
+                const cfgSnap = await getDoc(doc(db, "campaignConfig", "top100"));
+                const cfg = cfgSnap.exists() ? cfgSnap.data() : { enabled: true, qualifyingCriteria: 'first_tool_use' };
+                if (cfg.enabled === false || cfg.qualifyingCriteria === 'manual_review') return;
+
+                const refDocRef = doc(db, "referrals", uid);
+                await runTransaction(db, async (tx) => {
+                    const refSnap = await tx.get(refDocRef);
+                    if (!refSnap.exists()) return;
+                    const r = refSnap.data();
+                    if (r.status !== 'pending' || r.referrerUid === uid) return;
+
+                    const referrerRef = doc(db, "users", r.referrerUid);
+                    tx.update(refDocRef, {
+                        status: 'qualified',
+                        qualifiedAt: serverTimestamp()
+                    });
+                    tx.update(referrerRef, {
+                        qualifiedReferrals: increment(1),
+                        referralCount: increment(1),
+                        pendingReferrals: increment(-1),
+                        lastQualifiedAt: serverTimestamp()
+                    });
+                });
+            } catch (e) { console.warn("Referral qualify skipped:", e); }
         }
 
         window.showAuthModal = (msg) => {
@@ -560,17 +701,13 @@
             
             try { 
                 await signInWithPopup(auth, googleProvider); 
-                
                 if (btn) {
                     btn.innerHTML = originalText;
                     btn.disabled = false;
                 }
-                
                 window.hideAuthModal(); 
-                
             } catch (error) { 
                 showError(error.message.replace("Firebase: ", "")); 
-                
                 if (btn) {
                     btn.innerHTML = originalText;
                     btn.disabled = false;
@@ -622,21 +759,20 @@
             document.getElementById('authError').classList.add('hidden');
             try {
                 if (emailMode === 'register') {
-                    const name = document.getElementById('authName').value;
+                    const name = document.getElementById('authName').value.trim();
                     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
                     await updateProfile(userCredential.user, { displayName: name });
                     
-                    const referredBy = localStorage.getItem('referred_by') || null;
+                    const myRefCode = makeReferralCode(userCredential.user.uid);
+                    const referredBy = getStoredRefCode() || null;
                     
                     await setDoc(doc(db, "users", userCredential.user.uid), {
-                        bgUses: 0, compressUses: 0, editUses: 0, convertUses: 0, isPro: false, email: email, name: name, referredBy: referredBy, referralCount: 0
+                        bgUses: 0, compressUses: 0, editUses: 0, convertUses: 0, isPro: false,
+                        email: email, name: name, referredBy: referredBy,
+                        referralCode: myRefCode, referralCount: 0, qualifiedReferrals: 0, pendingReferrals: 0
                     });
-
-                    if(referredBy) {
-                        try { await updateDoc(doc(db, "users", referredBy), { referralCount: increment(1) }); } 
-                        catch(e) { console.warn(e); }
-                    }
-                    
+                    await setDoc(doc(db, "referralCodes", myRefCode), { uid: userCredential.user.uid });
+                    await lockReferralAttribution(userCredential.user, name);
                 } else {
                     await signInWithEmailAndPassword(auth, email, password);
                 }
@@ -664,7 +800,7 @@
                             <img src="${user.photoURL || 'https://www.svgrepo.com/show/5125/avatar.svg'}" class="w-6 h-6 rounded-full bg-gray-200" onerror="this.src='https://www.svgrepo.com/show/5125/avatar.svg'">
                             <span class="text-sm font-semibold text-gray-800 max-w-[100px] truncate">${user.displayName || (user.phoneNumber ? 'Verified' : 'User')}</span>
                         </div>
-                        <button onclick="window.handleProUpgrade()" class="bg-gradient-to-r from-yellow-400 to-orange-500 text-black px-4 py-1.5 rounded-full font-bold shadow-sm transition hover:scale-105 text-sm">
+                        <button onclick="window.handleProUpgrade()" class="bg-gradient-to-r from-yellow-400 to-orange-500 text-black px-3 md:px-4 py-1.5 rounded-full font-bold shadow-sm transition hover:scale-105 text-xs md:text-sm">
                             <i class="fas fa-crown mr-1"></i> Pro
                         </button>
                         <button onclick="window.logoutUser()" class="text-gray-500 hover:text-red-500 ml-1 text-lg"><i class="fas fa-sign-out-alt"></i></button>
@@ -676,13 +812,19 @@
                         if(userSnap.exists()) { 
                             let data = userSnap.data(); 
 
+                            if (!data.referralCode) {
+                                const code = makeReferralCode(user.uid);
+                                data.referralCode = code;
+                                updateDoc(userDocRef, { referralCode: code, photoURL: user.photoURL || '' }).catch(() => {});
+                                setDoc(doc(db, "referralCodes", code), { uid: user.uid }).catch(() => {});
+                            }
+
                             // --- 1 MONTH EXPIRY CHECK ---
                             let isUserPro = data.isPro || false;
                             if (isUserPro && data.proExpiry) {
                                 const expiryDate = data.proExpiry.toDate ? data.proExpiry.toDate() : new Date(data.proExpiry);
                                 if (new Date() > expiryDate) {
-                                    isUserPro = false; // 30 din khatam! Pro hatao.
-                                    // Database me wapas free kar do aur limits 0 kar do
+                                    isUserPro = false;
                                     updateDoc(userDocRef, { isPro: false, bgUses: 0, compressUses: 0, editUses: 0, convertUses: 0 }).catch(e=>console.warn(e));
                                 }
                             }
@@ -700,15 +842,17 @@
                         else {
                             let displayName = user.displayName || (user.phoneNumber ? "Mobile User" : "Pro User");
                             let emailOrPhone = user.email || user.phoneNumber || "Unknown";
-                            
-                            const referredBy = localStorage.getItem('referred_by') || null;
-                            userData = { bgUses: 0, compressUses: 0, editUses: 0, convertUses: 0, isPro: false, identifier: emailOrPhone, name: displayName, referredBy: referredBy, referralCount: 0 };
+                            const myRefCode = makeReferralCode(user.uid);
+                            const referredBy = getStoredRefCode() || null;
+                            userData = {
+                                bgUses: 0, compressUses: 0, editUses: 0, convertUses: 0, isPro: false,
+                                identifier: emailOrPhone, email: user.email || '', name: displayName,
+                                photoURL: user.photoURL || '', referredBy: referredBy,
+                                referralCode: myRefCode, referralCount: 0, qualifiedReferrals: 0, pendingReferrals: 0
+                            };
                             await setDoc(userDocRef, userData);
-
-                            if(referredBy) {
-                                try { await updateDoc(doc(db, "users", referredBy), { referralCount: increment(1) }); } 
-                                catch(e) { console.warn(e); }
-                            }
+                            await setDoc(doc(db, "referralCodes", myRefCode), { uid: user.uid });
+                            await lockReferralAttribution(user, displayName);
                         }
                     } catch(err) { console.warn("DB init warning", err); }
                     updateCountersUI();
@@ -717,7 +861,7 @@
                     userData = { bgUses: 0, compressUses: 0, editUses: 0, convertUses: 0, isPro: false }; 
 
                     updateCountersUI();
-                    navAuthArea.innerHTML = `<button onclick="window.showAuthModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-full font-bold transition text-sm">Login / Sign Up</button>`;
+                    navAuthArea.innerHTML = `<button onclick="window.showAuthModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 md:px-5 py-2 rounded-full font-bold transition text-xs md:text-sm">Login / Sign Up</button>`;
                 }
             });
         }
@@ -746,13 +890,10 @@
                 }
             });
 
-            // NAYA CODE: Pro users ke liye Button aur Pricing UI change karna
             if (currentUser && userData.isPro) {
-                // 1. Niche wala Pricing Section chhupao
                 const pricingSection = document.getElementById('pricingSection');
                 if(pricingSection) pricingSection.classList.add('hidden');
 
-                // 2. Upar Nav bar mein Button ko "Pro Active" banakar click band karo
                 const navAuthArea = document.getElementById('navAuthArea');
                 if(navAuthArea && navAuthArea.innerHTML.includes('handleProUpgrade')) {
                     navAuthArea.innerHTML = `
@@ -760,21 +901,23 @@
                             <img src="${currentUser.photoURL || 'https://www.svgrepo.com/show/5125/avatar.svg'}" class="w-6 h-6 rounded-full bg-gray-200" onerror="this.src='https://www.svgrepo.com/show/5125/avatar.svg'">
                             <span class="text-sm font-semibold text-gray-800 max-w-[100px] truncate">${currentUser.displayName || (currentUser.phoneNumber ? 'Verified' : 'User')}</span>
                         </div>
-                        <button class="bg-green-100 text-green-700 border border-green-300 px-4 py-1.5 rounded-full font-bold shadow-sm text-sm cursor-default">
+                        <button class="bg-green-100 text-green-700 border border-green-300 px-3 md:px-4 py-1.5 rounded-full font-bold shadow-sm text-xs md:text-sm cursor-default">
                             <i class="fas fa-check-circle mr-1"></i> Pro Active
                         </button>
                         <button onclick="window.logoutUser()" class="text-gray-500 hover:text-red-500 ml-1 text-lg"><i class="fas fa-sign-out-alt"></i></button>
                     `;
                 }
             } else {
-                // Agar free user hai toh wapas Pricing dikhao
                 const pricingSection = document.getElementById('pricingSection');
                 if(pricingSection) pricingSection.classList.remove('hidden');
             }
         }
 
         async function incrementUsage(type) {
-            if(currentUser && userData.isPro) return; 
+            if(currentUser && userData.isPro) {
+                qualifyMyPendingReferral(currentUser.uid);
+                return;
+            }
 
             if (currentUser) {
                 try {
@@ -785,6 +928,7 @@
                     let updateData = {};
                     updateData[type + 'Uses'] = userData[type + 'Uses'];
                     await setDoc(userRef, updateData, { merge: true });
+                    await qualifyMyPendingReferral(currentUser.uid);
                 } catch(e) { console.log("Firebase Save Error:", e); }
             } else {
                 guestUses[type] += 1;

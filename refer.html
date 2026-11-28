@@ -3,107 +3,1261 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Champions Contest | BG Remove AI</title>
+    <title>NEXITE TOP 100 — Invite. Compete. Win. | Nexite AI</title>
+    <meta name="description" content="Join the official NEXITE TOP 100 referral campaign on Nexite AI. Invite 10 friends, unlock badges, track your live leaderboard rank, and participate for official campaign rewards.">
+    <link rel="canonical" href="https://nexiteai.in/refer.html">
+    <meta property="og:title" content="NEXITE TOP 100 — Invite. Compete. Win.">
+    <meta property="og:description" content="Invite friends to Nexite AI, complete the 10-referral milestone and compete on the official NEXITE TOP 100 leaderboard.">
+    <meta property="og:image" content="https://nexiteai.in/10268.jpg">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nexiteai.in/refer.html">
+    <link rel="icon" type="image/webp" href="7335_2.webp">
+    <link rel="apple-touch-icon" href="7335_2.webp">
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f3f4f6; }
+        ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 4px; }
+        .glass { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,0,0,0.06); }
+        @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+        .float-slow { animation: floatY 4s ease-in-out infinite; }
+        .podium-gold { background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%); border-color: #f59e0b; }
+        .podium-silver { background: linear-gradient(145deg, #f8fafc 0%, #e2e8f0 100%); border-color: #94a3b8; }
+        .podium-bronze { background: linear-gradient(145deg, #fff7ed 0%, #fed7aa 100%); border-color: #ea580c; }
+    </style>
 </head>
-<body class="bg-gray-900 text-white font-sans min-h-screen">
+<body class="bg-gray-50 text-gray-900 font-sans antialiased relative overflow-x-hidden">
 
-    <div class="max-w-3xl mx-auto px-4 py-10">
-        <!-- Header -->
-        <a href="index.html" class="text-blue-400 font-bold mb-6 block"><i class="fas fa-arrow-left"></i> Back to Home</a>
-        
-        <div class="text-center mb-10">
-            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent">AI Champions Contest 🏆</h1>
-            <p class="text-gray-400">Share your link, climb the leaderboard & win big!</p>
-            <!-- Countdown Timer -->
-            <div id="timer" class="mt-6 flex justify-center gap-4 text-2xl font-mono font-bold bg-gray-800 p-4 rounded-xl border border-gray-700">
-                <span>Result in 30 Days</span>
-            </div>
+    <!-- Confetti Canvas (10/10 completion) -->
+    <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-[150] hidden"></canvas>
+
+    <!-- Navbar (Matches index.html) -->
+    <nav class="fixed w-full z-40 glass px-4 md:px-6 py-3.5 flex justify-between items-center shadow-sm">
+        <a href="index.html" class="text-xl md:text-2xl font-extrabold flex items-center gap-2.5 text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">
+            <img src="7335_2.webp" alt="Nexite AI Logo" class="h-8 md:h-9 w-auto object-contain">
+            Nexite AI
+        </a>
+
+        <div class="hidden md:flex items-center gap-6 text-sm font-bold text-gray-600">
+            <a href="index.html" class="hover:text-blue-600 transition">AI Studio</a>
+            <a href="#dashboard" class="hover:text-blue-600 transition">Dashboard</a>
+            <a href="#leaderboard" class="hover:text-blue-600 transition">Leaderboard</a>
+            <a href="#rewards" class="hover:text-blue-600 transition">Rewards</a>
+            <a href="#rules" class="hover:text-blue-600 transition">Rules</a>
         </div>
 
-        <!-- Prizes -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
-            <div class="bg-gradient-to-br from-yellow-500 to-amber-700 p-6 rounded-2xl shadow-lg">
-                <h3 class="text-xl font-bold mb-2">🥇 Top 3 Winners</h3>
-                <ul class="text-sm opacity-90 space-y-1">
-                    <li>• ₹500 Cash Reward 💸</li>
-                    <li>• Lifetime Premium Access 👑</li>
-                </ul>
-            </div>
-            <div class="bg-gradient-to-br from-gray-500 to-gray-700 p-6 rounded-2xl shadow-lg">
-                <h3 class="text-xl font-bold mb-2">🥈 Top 5 Runners-up</h3>
-                <ul class="text-sm opacity-90 space-y-1">
-                    <li>• 1 Month Premium Access 🚀</li>
-                    <li>• Featured as AI Master 🌟</li>
-                </ul>
+        <div class="flex items-center gap-2.5">
+            <!-- Admin Panel Button (Only shown to Authorized Admin Email) -->
+            <button id="openAdminBtn" onclick="window.openAdminModal()" class="hidden bg-gray-900 hover:bg-black text-yellow-400 px-3 py-1.5 rounded-full font-extrabold text-xs shadow-sm transition">
+                <i class="fas fa-shield-alt mr-1"></i> Admin
+            </button>
+            <div class="flex items-center gap-3" id="navAuthArea">
+                <button onclick="window.showAuthModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 md:px-5 py-2 rounded-full font-bold transition text-xs md:text-sm shadow-md">
+                    Login / Sign Up
+                </button>
             </div>
         </div>
+    </nav>
 
-        <!-- Referral Link -->
-        <div class="bg-gray-800 p-6 rounded-2xl border border-gray-700 mb-10 text-center">
-            <h3 class="font-bold mb-4">Your Unique Link</h3>
-            <input type="text" id="refLink" readonly class="w-full bg-gray-900 text-blue-400 font-bold p-4 rounded-lg mb-4 border border-gray-600 text-center">
-            <button onclick="copyLink()" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-bold w-full transition">Copy & Share Link 🔗</button>
-        </div>
-
-        <!-- Leaderboard -->
-        <div class="bg-gray-800 p-6 rounded-2xl border border-gray-700">
-            <h3 class="font-bold text-xl mb-6 flex items-center gap-2"><i class="fas fa-trophy text-yellow-400"></i> Live Leaderboard</h3>
-            <div id="leaderboardBody" class="space-y-3">
-                <p class="text-gray-500 text-center">Loading leaderboard...</p>
+    <!-- Campaign Paused Banner -->
+    <div id="campaignPausedBanner" class="hidden pt-20">
+        <div class="max-w-6xl mx-auto px-4 pt-3">
+            <div class="rounded-xl px-4 py-2.5 text-sm font-bold flex items-center justify-center gap-2 border bg-yellow-50 border-yellow-300 text-yellow-800">
+                <i class="fas fa-pause-circle"></i> Campaign is currently paused or upcoming. Official dates are managed by Nexite Admin.
             </div>
         </div>
     </div>
 
-    <!-- Firebase Script -->
+    <!-- HERO SECTION -->
+    <header class="pt-28 pb-10 px-4 max-w-6xl mx-auto">
+        <div class="bg-white rounded-3xl border border-gray-200 shadow-xl p-6 md:p-12 relative overflow-hidden">
+            <div class="grid md:grid-cols-12 gap-8 items-center">
+                <div class="md:col-span-7 text-center md:text-left">
+                    <div class="inline-flex items-center gap-2 bg-yellow-50 border border-yellow-300 text-yellow-800 px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider mb-5">
+                        <i class="fas fa-trophy text-yellow-500"></i> NEXITE TOP 100 OFFICIAL CAMPAIGN
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-gray-900 leading-tight mb-4">
+                        INVITE. <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">COMPETE.</span> WIN.
+                    </h1>
+                    <p class="text-gray-600 text-base md:text-lg font-medium leading-relaxed mb-6">
+                        Invite friends to Nexite, complete the referral milestone and participate in the <strong>NEXITE TOP 100</strong> campaign.
+                    </p>
+
+                    <div class="flex flex-wrap justify-center md:justify-start gap-2.5 mb-8 text-xs md:text-sm font-semibold">
+                        <span class="bg-gray-50 border border-gray-200 px-3.5 py-2 rounded-xl text-gray-700 flex items-center gap-2">
+                            <i class="fas fa-bullseye text-blue-600"></i> Main Task: <span id="heroTargetCount">10</span> Qualifying Referrals
+                        </span>
+                        <span class="bg-gray-50 border border-gray-200 px-3.5 py-2 rounded-xl text-gray-700 flex items-center gap-2">
+                            <i class="fas fa-calendar-alt text-purple-600"></i> <span id="heroDates">Official Schedule</span>
+                        </span>
+                        <span class="bg-gray-50 border border-gray-200 px-3.5 py-2 rounded-xl text-gray-700 flex items-center gap-2">
+                            <i class="fas fa-shield-alt text-green-600"></i> Live Verified Rankings
+                        </span>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+                        <a href="#dashboard" onclick="window.handleJoinClick(event)" class="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-7 py-3.5 rounded-xl font-extrabold shadow-lg transition transform hover:scale-[1.02] text-center">
+                            <i class="fas fa-rocket mr-2"></i> Join Campaign
+                        </a>
+                        <a href="#leaderboard" class="bg-white hover:bg-gray-50 text-gray-800 border border-gray-300 px-7 py-3.5 rounded-xl font-bold shadow-sm transition text-center">
+                            <i class="fas fa-list-ol mr-2 text-yellow-500"></i> View Leaderboard
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Premium Trophy & Top 100 Illustration -->
+                <div class="md:col-span-5 flex flex-col items-center justify-center">
+                    <div class="relative w-64 h-64 md:w-72 md:h-72 flex items-center justify-center">
+                        <div class="absolute inset-4 rounded-full bg-gradient-to-tr from-blue-100 via-purple-50 to-yellow-100 blur-2xl opacity-80"></div>
+                        <div class="relative float-slow bg-white border-2 border-yellow-300 rounded-3xl p-6 shadow-2xl text-center w-60">
+                            <span class="inline-block bg-gray-900 text-yellow-400 text-[11px] font-extrabold px-3 py-1 rounded-full tracking-widest mb-3">TOP 100 BADGE</span>
+                            <svg viewBox="0 0 120 120" class="w-28 h-28 mx-auto mb-2" aria-label="Nexite Top 100 Trophy">
+                                <defs>
+                                    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#facc15"/>
+                                        <stop offset="100%" stop-color="#f97316"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M35 22 H85 V52 C85 68 74 80 60 80 C46 80 35 68 35 52 Z" fill="url(#goldGrad)" stroke="#d97706" stroke-width="2.5"/>
+                                <path d="M35 30 H20 C20 48 26 56 35 56" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+                                <path d="M85 30 H100 C100 48 94 56 85 56" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+                                <rect x="54" y="79" width="12" height="16" fill="#d97706"/>
+                                <rect x="38" y="94" width="44" height="10" rx="4" fill="#111827"/>
+                                <text x="60" y="55" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800" font-family="sans-serif">100</text>
+                            </svg>
+                            <div class="text-xs font-bold text-gray-500">Your Verified Progress</div>
+                            <div class="w-full bg-gray-100 rounded-full h-2.5 mt-2 overflow-hidden border border-gray-200">
+                                <div id="heroProgressBar" class="bg-gradient-to-r from-blue-600 to-purple-600 h-full rounded-full transition-all duration-700" style="width: 0%"></div>
+                            </div>
+                            <div id="heroProgressLabel" class="text-xs font-extrabold text-gray-800 mt-1.5">Sign in to track</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- OVERVIEW -->
+    <section class="py-6 px-4 max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm">
+                <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg font-bold mb-3"><i class="fas fa-link"></i></div>
+                <h3 class="font-extrabold text-lg text-gray-900 mb-1">1. Share Your Link</h3>
+                <p class="text-sm text-gray-600 font-medium">Use your existing Nexite AI account to get your unique referral link and shareable QR card.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm">
+                <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-lg font-bold mb-3"><i class="fas fa-user-check"></i></div>
+                <h3 class="font-extrabold text-lg text-gray-900 mb-1">2. Friend Completes Activity</h3>
+                <p id="overviewQualifyText" class="text-sm text-gray-600 font-medium">Your friend signs up through your link and uses any AI tool on Nexite AI to verify the referral.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm">
+                <div class="w-11 h-11 rounded-xl bg-yellow-50 text-yellow-600 flex items-center justify-center text-lg font-bold mb-3"><i class="fas fa-award"></i></div>
+                <h3 class="font-extrabold text-lg text-gray-900 mb-1">3. Complete 10 & Climb</h3>
+                <p class="text-sm text-gray-600 font-medium">Reach 10 qualifying referrals to complete the main task, earn badges, and climb the Top 100 leaderboard.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN DASHBOARD -->
+    <section id="dashboard" class="py-10 px-4 max-w-6xl mx-auto">
+        <!-- Guest Card -->
+        <div id="dashGuestCard" class="bg-white rounded-3xl border border-gray-200 shadow-xl p-8 md:p-12 text-center">
+            <div class="w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fas fa-user-shield"></i>
+            </div>
+            <h2 class="text-2xl md:text-3xl font-extrabold text-gray-900 mb-2">Open Your Referral Dashboard</h2>
+            <p class="text-gray-600 max-w-lg mx-auto mb-6 text-sm md:text-base font-medium">
+                Log in with your existing Nexite AI account to get your unique referral link, track verified referrals, and unlock campaign badges.
+            </p>
+            <button onclick="window.showAuthModal('Log in to join NEXITE TOP 100.')" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3.5 rounded-xl font-extrabold shadow-md transition">
+                Login / Sign Up to Start
+            </button>
+        </div>
+
+        <!-- Logged-In Dashboard -->
+        <div id="dashUserArea" class="hidden space-y-6">
+            <!-- 10/10 Completion Celebration -->
+            <div id="taskCompletedBanner" class="hidden bg-gradient-to-r from-green-600 to-emerald-600 text-white rounded-3xl p-6 md:p-8 shadow-xl">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4 text-center md:text-left">
+                        <div class="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center text-3xl shrink-0">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full">Main Task Completed</span>
+                            <h3 class="text-2xl font-extrabold mt-1">10/10 Qualifying Referrals Completed!</h3>
+                            <p class="text-sm text-green-50 font-medium">Congratulations! Your main task milestone is complete. Submit your claim for admin verification or keep climbing Top 100.</p>
+                        </div>
+                    </div>
+                    <button id="claimMainRewardBtn" onclick="window.submitRewardClaim()" class="bg-white text-green-700 hover:bg-green-50 px-6 py-3 rounded-xl font-extrabold shadow-md transition shrink-0">
+                        Submit Reward Claim
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-6">
+                <!-- Left: 0/10 Progress + Share -->
+                <div class="lg:col-span-7 bg-white rounded-3xl border border-gray-200 shadow-lg p-6 md:p-8">
+                    <div class="flex items-center justify-between gap-4 mb-4">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-blue-600">Main Campaign Task</span>
+                            <h2 class="text-2xl font-extrabold text-gray-900">INVITE <span id="dashTargetCount">10</span> FRIENDS</h2>
+                        </div>
+                        <span id="mainTaskStatusPill" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-blue-50 text-blue-700 border border-blue-200">In Progress</span>
+                    </div>
+
+                    <div class="mb-6">
+                        <div class="flex justify-between items-end mb-2">
+                            <span class="text-sm font-bold text-gray-700">Qualifying Progress</span>
+                            <span class="text-2xl font-extrabold text-blue-600"><span id="dashQualifiedCount">0</span>/<span id="dashTargetInline">10</span></span>
+                        </div>
+                        <div class="w-full bg-gray-100 rounded-full h-4 overflow-hidden border border-gray-200">
+                            <div id="dashProgressBar" class="bg-gradient-to-r from-blue-600 to-purple-600 h-full rounded-full transition-all duration-700" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3 mb-6">
+                        <div class="bg-green-50 border border-green-100 rounded-2xl p-4 text-center">
+                            <div id="statSuccessful" class="text-2xl font-extrabold text-green-700">0</div>
+                            <div class="text-xs font-bold text-green-700/80 mt-0.5">Successful</div>
+                        </div>
+                        <div class="bg-yellow-50 border border-yellow-100 rounded-2xl p-4 text-center">
+                            <div id="statPending" class="text-2xl font-extrabold text-yellow-700">0</div>
+                            <div class="text-xs font-bold text-yellow-700/80 mt-0.5">Pending</div>
+                        </div>
+                        <div class="bg-blue-50 border border-blue-100 rounded-2xl p-4 text-center">
+                            <div id="statRank" class="text-2xl font-extrabold text-blue-700">—</div>
+                            <div class="text-xs font-bold text-blue-700/80 mt-0.5">My Rank</div>
+                        </div>
+                    </div>
+
+                    <!-- Referral Link & Share Buttons -->
+                    <div class="bg-gray-50 border border-gray-200 rounded-2xl p-4">
+                        <label class="block text-xs font-extrabold uppercase tracking-wider text-gray-500 mb-2">Your Unique Referral Link</label>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input type="text" id="referralLinkInput" readonly value="Loading..." class="flex-1 bg-white border border-gray-300 rounded-xl px-4 py-2.5 text-sm font-bold text-gray-800 focus:outline-none">
+                            <button onclick="window.copyReferralLink()" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 shrink-0">
+                                <i class="fas fa-copy"></i> Copy Link
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
+                            <button onclick="window.shareWhatsApp()" class="bg-green-600 hover:bg-green-700 text-white py-2.5 px-3 rounded-xl font-bold text-xs md:text-sm transition flex items-center justify-center gap-1.5">
+                                <i class="fab fa-whatsapp text-base"></i> WhatsApp
+                            </button>
+                            <button onclick="window.shareTelegram()" class="bg-sky-500 hover:bg-sky-600 text-white py-2.5 px-3 rounded-xl font-bold text-xs md:text-sm transition flex items-center justify-center gap-1.5">
+                                <i class="fab fa-telegram-plane text-base"></i> Telegram
+                            </button>
+                            <button onclick="window.shareNative()" class="bg-gray-900 hover:bg-black text-white py-2.5 px-3 rounded-xl font-bold text-xs md:text-sm transition flex items-center justify-center gap-1.5">
+                                <i class="fas fa-share-alt"></i> Share
+                            </button>
+                            <button onclick="window.openShareCardModal()" class="bg-gradient-to-r from-yellow-400 to-orange-500 hover:from-yellow-500 hover:to-orange-600 text-black py-2.5 px-3 rounded-xl font-extrabold text-xs md:text-sm transition flex items-center justify-center gap-1.5">
+                                <i class="fas fa-id-card"></i> Referral Card
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Referral History + Optional Separate Bonus Task -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-white rounded-3xl border border-gray-200 shadow-lg p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-extrabold text-gray-900">Referral History</h3>
+                            <button onclick="window.refreshAllData()" class="text-xs font-bold text-blue-600 hover:underline"><i class="fas fa-sync-alt mr-1"></i>Refresh</button>
+                        </div>
+                        <div id="referralHistoryList" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+                            <p class="text-sm text-gray-500 text-center py-6">No referrals yet. Share your link to start.</p>
+                        </div>
+                    </div>
+
+                    <!-- Optional Separate Bonus Milestone (Only if Admin enables & user finishes 10/10) -->
+                    <div id="bonusTaskCard" class="hidden bg-white rounded-3xl border-2 border-purple-200 shadow-lg p-6">
+                        <span class="text-xs font-extrabold uppercase tracking-wider bg-purple-100 text-purple-700 px-2.5 py-0.5 rounded-full">Optional Bonus Milestone</span>
+                        <h3 id="bonusTaskTitle" class="text-lg font-extrabold text-gray-900 mt-2 mb-1">Bonus Milestone</h3>
+                        <p id="bonusTaskDesc" class="text-sm text-gray-600 font-medium mb-3"></p>
+                        <p class="text-xs text-gray-500 bg-gray-50 p-3 rounded-xl border border-gray-200">
+                            <i class="fas fa-info-circle text-purple-500 mr-1"></i> Completely separate from the main 10-referral task. Not mandatory for completing the main milestone.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BADGE COLLECTION -->
+            <div class="bg-white rounded-3xl border border-gray-200 shadow-lg p-6 md:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-purple-600">Verified Achievements</span>
+                        <h3 class="text-2xl font-extrabold text-gray-900">Your Campaign Badges</h3>
+                    </div>
+                    <span id="earnedBadgeSummary" class="text-xs font-bold text-gray-500">0 / 8 Unlocked</span>
+                </div>
+                <div id="badgesGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-4"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REAL DATABASE LEADERBOARD -->
+    <section id="leaderboard" class="py-12 px-4 max-w-6xl mx-auto">
+        <div class="text-center mb-8">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-blue-600">Live Firestore Rankings</span>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mt-1">NEXITE TOP 100 Leaderboard</h2>
+            <p class="text-sm text-gray-500 mt-2 font-medium">Real participants ranked strictly by verified qualifying referrals.</p>
+        </div>
+
+        <div id="myRankBanner" class="hidden bg-white border-2 border-blue-200 rounded-2xl p-4 md:px-6 mb-8 shadow-sm flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <span class="bg-blue-600 text-white font-extrabold text-sm px-3.5 py-1.5 rounded-xl">Rank <span id="myBannerRank">—</span></span>
+                <span id="myBannerName" class="font-extrabold text-gray-900">You</span>
+            </div>
+            <div class="text-sm font-bold text-gray-700">
+                Qualifying Referrals: <span id="myBannerCount" class="text-blue-600 font-extrabold">0</span>
+            </div>
+        </div>
+
+        <!-- Top 3 Gold/Silver/Bronze Cards -->
+        <div id="top3Grid" class="grid md:grid-cols-3 gap-6 mb-8"></div>
+
+        <!-- Top 100 Table -->
+        <div class="bg-white rounded-3xl border border-gray-200 shadow-lg overflow-hidden">
+            <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center bg-gray-50">
+                <h3 class="font-extrabold text-gray-900">Top 100 Standings</h3>
+                <span id="leaderboardCountLabel" class="text-xs font-bold text-gray-500">Loading...</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="text-xs font-extrabold uppercase tracking-wider text-gray-500 border-b border-gray-200 bg-gray-50/50">
+                            <th class="py-3.5 px-6">Rank</th>
+                            <th class="py-3.5 px-6">Participant</th>
+                            <th class="py-3.5 px-6 text-right">Qualifying Referrals</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboardBody" class="divide-y divide-gray-100 text-sm">
+                        <tr><td colspan="3" class="py-10 text-center text-gray-500">Loading verified leaderboard...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- REWARDS SECTION (Configured by Admin only — No Fake Amounts) -->
+    <section id="rewards" class="py-12 px-4 max-w-6xl mx-auto">
+        <div class="bg-white rounded-3xl border border-gray-200 shadow-lg p-6 md:p-10">
+            <div class="text-center mb-8">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-yellow-600">Official Rewards</span>
+                <h2 class="text-3xl font-extrabold text-gray-900 mt-1">Campaign Rewards & Eligibility</h2>
+                <p class="text-sm text-gray-600 mt-2 max-w-2xl mx-auto font-medium">
+                    Only official admin-configured rewards and verified eligibility conditions are shown below.
+                </p>
+            </div>
+            <div id="rewardsGrid" class="grid md:grid-cols-3 gap-6 mb-6">
+                <div class="col-span-3 text-center text-sm text-gray-500 py-6">Loading reward configuration...</div>
+            </div>
+            <div id="userRewardStatusBox" class="hidden bg-blue-50 border border-blue-200 rounded-2xl p-4 text-sm text-gray-800 font-medium"></div>
+        </div>
+    </section>
+
+    <!-- RULES SECTION -->
+    <section id="rules" class="py-12 px-4 max-w-4xl mx-auto">
+        <div class="bg-white rounded-3xl border border-gray-200 shadow-lg p-6 md:p-10">
+            <h2 class="text-2xl md:text-3xl font-extrabold text-gray-900 mb-6 text-center">Official Campaign Rules & Terms</h2>
+            <ul class="space-y-3 text-sm text-gray-700 font-medium">
+                <li class="flex items-start gap-2.5"><i class="fas fa-check-circle text-blue-600 mt-0.5"></i><span><strong>Qualifying Activity:</strong> A referral counts only after your invited friend registers with your referral link and completes the published qualifying activity.</span></li>
+                <li class="flex items-start gap-2.5"><i class="fas fa-check-circle text-blue-600 mt-0.5"></i><span><strong>Anti-Fraud Policy:</strong> Self-referrals, duplicate accounts, and suspicious signups are rejected during verification.</span></li>
+                <li class="flex items-start gap-2.5"><i class="fas fa-check-circle text-blue-600 mt-0.5"></i><span><strong>Main Task Independence:</strong> Completing 10 qualifying referrals completes the main task independently. Any optional bonus milestone is strictly separate.</span></li>
+                <li class="flex items-start gap-2.5"><i class="fas fa-check-circle text-blue-600 mt-0.5"></i><span><strong>Payout Verification:</strong> All reward claims are verified by Nexite Admin against official dates, rules, and budget before payout release.</span></li>
+            </ul>
+            <div id="extraRulesContainer" class="mt-4 pt-4 border-t border-gray-100 text-xs text-gray-600 hidden"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white py-10 border-t border-gray-200 mt-10">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-xl font-extrabold flex items-center gap-2.5 text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">
+                <img src="7335_2.webp" alt="Nexite AI Logo" class="h-7 w-auto"> Nexite AI
+            </div>
+            <div class="flex flex-wrap justify-center gap-6 text-sm font-medium text-gray-600">
+                <a href="index.html" class="hover:text-blue-600 transition">Home</a>
+                <a href="about.html" class="hover:text-blue-600 transition">About</a>
+                <a href="privacy.html" class="hover:text-blue-600 transition">Privacy Policy</a>
+                <a href="terms.html" class="hover:text-blue-600 transition">Terms & Conditions</a>
+                <a href="contact.html" class="hover:text-blue-600 transition">Contact Us</a>
+            </div>
+        </div>
+        <div class="text-center text-gray-500 text-xs mt-6">&copy; 2026 Nexite AI — NEXITE TOP 100 Referral Campaign. All rights reserved.</div>
+    </footer>
+
+    <!-- SHAREABLE REFERRAL CARD MODAL -->
+    <div id="shareCardModal" class="hidden fixed inset-0 z-[180] bg-gray-900/70 backdrop-blur-sm flex justify-center items-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl border border-gray-200 max-w-lg w-full p-6 shadow-2xl relative my-8">
+            <button onclick="document.getElementById('shareCardModal').classList.add('hidden')" class="absolute top-4 right-5 text-gray-400 hover:text-gray-800 text-2xl"><i class="fas fa-times"></i></button>
+            <h3 class="text-xl font-extrabold text-gray-900 mb-1">Shareable Referral Card</h3>
+            <p class="text-xs text-gray-500 mb-4 font-medium">Download or share your NEXITE TOP 100 card with embedded QR code.</p>
+            <div class="bg-gray-100 rounded-2xl p-3 flex justify-center items-center border border-gray-200 mb-4">
+                <canvas id="referralCardCanvas" width="900" height="520" class="w-full h-auto rounded-xl shadow-md"></canvas>
+            </div>
+            <div id="hiddenQrHolder" class="hidden"></div>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button onclick="window.downloadReferralCard()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-bold text-sm transition"><i class="fas fa-download mr-1.5"></i> Download PNG</button>
+                <button onclick="window.shareReferralCardFile()" class="flex-1 bg-gray-900 hover:bg-black text-white py-3 rounded-xl font-bold text-sm transition"><i class="fas fa-share-alt mr-1.5"></i> Share Card</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BUILT-IN ADMIN MODAL (Protected by Firestore Rules + Admin Email) -->
+    <div id="adminModal" class="hidden fixed inset-0 z-[190] bg-gray-900/70 backdrop-blur-sm flex justify-center items-start p-3 md:p-6 overflow-y-auto">
+        <div class="bg-white rounded-3xl border border-gray-200 max-w-5xl w-full p-5 md:p-8 shadow-2xl relative my-6">
+            <button onclick="document.getElementById('adminModal').classList.add('hidden')" class="absolute top-4 right-5 text-gray-400 hover:text-gray-800 text-2xl"><i class="fas fa-times"></i></button>
+            <div class="flex items-center gap-2 mb-5">
+                <span class="bg-gray-900 text-yellow-400 text-xs font-extrabold px-3 py-1 rounded-full">ADMIN PANEL</span>
+                <h2 class="text-xl font-extrabold text-gray-900">NEXITE TOP 100 Controls</h2>
+            </div>
+
+            <div class="flex flex-wrap gap-2 border-b border-gray-200 pb-3 mb-5">
+                <button onclick="window.switchAdminTab('cfg')" id="adTab-cfg" class="px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold bg-blue-600 text-white">Config & Rewards</button>
+                <button onclick="window.switchAdminTab('refs')" id="adTab-refs" class="px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold bg-gray-100 text-gray-700">Verify Referrals</button>
+                <button onclick="window.switchAdminTab('claims')" id="adTab-claims" class="px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold bg-gray-100 text-gray-700">Reward Claims</button>
+                <button onclick="window.exportLeaderboardCsv()" class="ml-auto px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold bg-green-600 text-white"><i class="fas fa-file-csv mr-1"></i> Export CSV</button>
+            </div>
+
+            <!-- Admin Tab 1: Config -->
+            <form id="adminConfigForm" class="space-y-4">
+                <div class="grid sm:grid-cols-3 gap-3">
+                    <label class="flex items-center gap-2 bg-gray-50 p-3 rounded-xl border border-gray-200 font-bold text-xs cursor-pointer">
+                        <input type="checkbox" id="cfgEnabled" class="w-4 h-4 accent-blue-600"> Campaign Active
+                    </label>
+                    <div><label class="text-xs font-bold text-gray-600">Start Date</label><input type="date" id="cfgStart" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs"></div>
+                    <div><label class="text-xs font-bold text-gray-600">End Date</label><input type="date" id="cfgEnd" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs"></div>
+                </div>
+                <div class="grid sm:grid-cols-3 gap-3">
+                    <div><label class="text-xs font-bold text-gray-600">Target Referrals</label><input type="number" id="cfgTarget" value="10" min="1" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs"></div>
+                    <div>
+                        <label class="text-xs font-bold text-gray-600">Qualifying Rule</label>
+                        <select id="cfgCriteria" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs">
+                            <option value="first_tool_use">First AI Tool Use</option>
+                            <option value="verified_signup">Signup Only</option>
+                            <option value="manual_review">Manual Admin Approval</option>
+                        </select>
+                    </div>
+                    <div><label class="text-xs font-bold text-gray-600">Budget (₹ INR)</label><input type="number" id="cfgBudget" min="0" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs"></div>
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-gray-600">Official Reward Tiers (JSON)</label>
+                    <textarea id="cfgTiersJson" rows="4" class="w-full border border-gray-300 rounded-lg p-2.5 font-mono text-xs" placeholder='[{"tierLabel":"Rank #1","rewardDisplay":"₹1,000 + Pro","eligibility":"Verified Rank #1 at end date"}]'></textarea>
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-gray-600">Claim & Payout Policy</label>
+                    <textarea id="cfgClaimRules" rows="2" class="w-full border border-gray-300 rounded-lg p-2.5 text-xs"></textarea>
+                </div>
+                <div class="border-t border-gray-200 pt-3 space-y-2">
+                    <label class="flex items-center gap-2 font-bold text-xs cursor-pointer">
+                        <input type="checkbox" id="cfgBonusEnabled" class="w-4 h-4 accent-purple-600"> Enable Separate Optional Bonus Milestone (after 10 referrals)
+                    </label>
+                    <div class="grid sm:grid-cols-2 gap-2">
+                        <input type="text" id="cfgBonusTitle" placeholder="Bonus Title" class="border border-gray-300 rounded-lg px-3 py-2 text-xs">
+                        <input type="text" id="cfgBonusDesc" placeholder="Bonus Description" class="border border-gray-300 rounded-lg px-3 py-2 text-xs">
+                    </div>
+                    <input type="text" id="cfgBonusDisclosure" placeholder="Pre-participation disclosure terms for bonus offer" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs">
+                </div>
+                <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-xl font-bold text-sm">Save Configuration</button>
+            </form>
+
+            <!-- Admin Tab 2: Referrals -->
+            <div id="adminRefsSection" class="hidden overflow-x-auto max-h-96">
+                <table class="w-full text-left text-xs">
+                    <thead class="bg-gray-50 border-b text-gray-500 uppercase">
+                        <tr><th class="py-2.5 px-3">Referrer Code</th><th class="py-2.5 px-3">Invited User</th><th class="py-2.5 px-3">Status</th><th class="py-2.5 px-3 text-right">Action</th></tr>
+                    </thead>
+                    <tbody id="adminRefsBody" class="divide-y divide-gray-100"></tbody>
+                </table>
+            </div>
+
+            <!-- Admin Tab 3: Claims -->
+            <div id="adminClaimsSection" class="hidden overflow-x-auto max-h-96">
+                <table class="w-full text-left text-xs">
+                    <thead class="bg-gray-50 border-b text-gray-500 uppercase">
+                        <tr><th class="py-2.5 px-3">User</th><th class="py-2.5 px-3">Contact / UPI</th><th class="py-2.5 px-3">Status</th><th class="py-2.5 px-3 text-right">Action</th></tr>
+                    </thead>
+                    <tbody id="adminClaimsBody" class="divide-y divide-gray-100"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- REUSED AUTH MODAL (Same Firebase Auth as index.html) -->
+    <div id="authModal" class="hidden fixed inset-0 z-[200] bg-gray-900/60 backdrop-blur-sm flex justify-center items-center p-4 overflow-y-auto">
+        <div class="bg-white border border-gray-200 p-6 md:p-8 rounded-3xl w-full max-w-md shadow-2xl relative my-8">
+            <button onclick="window.hideAuthModal()" class="absolute top-4 right-5 text-gray-400 hover:text-gray-800 text-2xl transition"><i class="fas fa-times"></i></button>
+            <div class="text-center mb-6 mt-2">
+                <div class="text-3xl font-extrabold flex items-center justify-center gap-3 text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 mb-1">
+                    <img src="7335_2.webp" alt="Nexite AI Logo" class="h-8 w-auto"> Nexite AI
+                </div>
+                <p class="text-gray-500 text-sm" id="authSubtitle">Sign in to participate in NEXITE TOP 100.</p>
+            </div>
+            <div class="mb-5">
+                <button onclick="window.loginWithGoogle()" class="w-full bg-white hover:bg-gray-50 border border-gray-300 text-gray-900 py-3 rounded-xl font-bold shadow-sm transition flex justify-center items-center gap-3">
+                    <img src="https://www.svgrepo.com/show/475656/google-color.svg" class="w-5 h-5" alt="Google"> Continue with Google
+                </button>
+            </div>
+            <div class="flex items-center justify-center gap-2 mb-5">
+                <div class="h-px bg-gray-200 flex-1"></div>
+                <span class="text-gray-500 text-xs font-bold uppercase">Or select method</span>
+                <div class="h-px bg-gray-200 flex-1"></div>
+            </div>
+            <div class="flex border-b border-gray-200 mb-4">
+                <button onclick="window.setAuthType('email')" id="tabEmailAuth" class="flex-1 pb-2.5 text-center font-bold text-blue-600 border-b-2 border-blue-600">Email</button>
+                <button onclick="window.setAuthType('phone')" id="tabPhoneAuth" class="flex-1 pb-2.5 text-center font-bold text-gray-500">Mobile OTP</button>
+            </div>
+            <div id="emailAuthContainer">
+                <div class="flex justify-center gap-6 mb-4 text-sm">
+                    <button onclick="window.setEmailMode('login')" id="subTabLogin" class="text-blue-600 font-bold underline">Login</button>
+                    <button onclick="window.setEmailMode('register')" id="subTabRegister" class="text-gray-500 font-bold">Register</button>
+                </div>
+                <form id="authForm" class="space-y-3.5">
+                    <div id="nameField" class="hidden"><input type="text" id="authName" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm" placeholder="Full Name"></div>
+                    <input type="email" id="authEmail" required class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm" placeholder="you@example.com">
+                    <input type="password" id="authPassword" required minlength="6" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm" placeholder="Password (Min 6 chars)">
+                    <button type="submit" id="authSubmitBtn" class="w-full bg-gray-900 hover:bg-black text-white py-3 rounded-lg font-bold shadow-md transition">Log in</button>
+                </form>
+            </div>
+            <div id="phoneAuthContainer" class="hidden">
+                <div id="phoneEnterSection">
+                    <div class="relative mb-3">
+                        <span class="absolute left-3.5 top-2.5 text-gray-500 font-bold border-r border-gray-300 pr-2">+91</span>
+                        <input type="tel" id="phoneNumber" maxlength="10" class="w-full border border-gray-300 rounded-lg pl-14 pr-4 py-2.5 text-sm" placeholder="9876543210">
+                    </div>
+                    <button onclick="window.sendOtp()" id="sendOtpBtn" class="w-full bg-gray-900 hover:bg-black text-white py-3 rounded-lg font-bold">Send OTP</button>
+                </div>
+                <div id="otpVerifySection" class="hidden">
+                    <input type="number" id="otpCode" maxlength="6" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-center tracking-[0.5em] font-bold mb-3" placeholder="••••••">
+                    <button onclick="window.verifyOtp()" id="verifyOtpBtn" class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-bold">Verify & Login</button>
+                    <button onclick="window.resetPhoneAuth()" class="w-full text-center text-xs text-gray-500 mt-3 underline">Change Number</button>
+                </div>
+            </div>
+            <div id="authError" class="bg-red-50 border border-red-200 text-red-600 text-xs p-2.5 rounded-lg hidden mt-4"><span id="authErrorText"></span></div>
+            <div id="recaptcha-container"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-5 right-5 z-[220] hidden bg-gray-900 text-white text-sm font-bold px-5 py-3 rounded-xl shadow-xl"></div>
+
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { getFirestore, doc, getDoc, collection, query, orderBy, limit, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, RecaptchaVerifier, signInWithPhoneNumber, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, updateDoc, increment, collection, query, where, orderBy, limit, getDocs, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        // --- PASTE YOUR CONFIG HERE ---
         const firebaseConfig = {
-          apiKey: "AIzaSyDSFwn1log1-ehfYwLudOAPVWzGfsp86Bg",
-          authDomain: "mahieyai.firebaseapp.com",
-          projectId: "mahieyai",
-          storageBucket: "mahieyai.firebasestorage.app",
-          messagingSenderId: "618821654527",
-          appId: "1:618821654527:web:21b27ff53fb6a923d839ca"
+            apiKey: "AIzaSyDSFwn1log1-ehfYwLudOAPVWzGfsp86Bg",
+            authDomain: "mahieyai.firebaseapp.com",
+            projectId: "mahieyai",
+            storageBucket: "mahieyai.firebasestorage.app",
+            messagingSenderId: "618821654527",
+            appId: "1:618821654527:web:21b27ff53fb6a923d839ca",
+            measurementId: "G-89MLHB1C9Z"
         };
+
+        // Authorized Admin Email (also enforced in Firestore Security Rules)
+        const ADMIN_EMAIL = "pariharmahipal02@gmail.com";
+
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
+        auth.useDeviceLanguage();
+        const googleProvider = new GoogleAuthProvider();
 
-        onAuthStateChanged(auth, async (user) => {
-            if(user) {
-                document.getElementById('refLink').value = `${window.location.origin}/?ref=${user.uid}`;
-            } else {
-                document.getElementById('refLink').value = "Please login on Home page first!";
+        // Capture ?ref= if user opens refer.html directly with a referral code
+        const urlParams = new URLSearchParams(window.location.search);
+        const refParam = (urlParams.get('ref') || '').trim();
+        if (refParam && /^[A-Za-z0-9_-]{4,40}$/.test(refParam)) {
+            localStorage.setItem('referred_by', refParam);
+            document.cookie = `nexite_ref=${encodeURIComponent(refParam)}; path=/; max-age=2592000; SameSite=Lax`;
+        }
+
+        function getStoredRefCode() {
+            const ls = localStorage.getItem('referred_by');
+            if (ls) return ls;
+            const m = document.cookie.match(/(?:^|;\s*)nexite_ref=([^;]+)/);
+            return m ? decodeURIComponent(m[1]) : null;
+        }
+
+        function makeReferralCode(uid) {
+            let hash = 0;
+            for (let i = 0; i < uid.length; i++) {
+                hash = ((hash << 5) - hash) + uid.charCodeAt(i);
+                hash |= 0;
             }
-        });
+            const part = Math.abs(hash).toString(36).toUpperCase().padStart(5, 'X').slice(0, 5);
+            return `NX${part}${uid.slice(0, 2).toUpperCase()}`;
+        }
 
+        const BADGE_DEFS = [
+            { id: 'starter', name: 'Starter', req: '1+ Qualifying Referral', icon: 'fa-seedling', color: 'text-emerald-600 bg-emerald-50 border-emerald-200' },
+            { id: 'rising_star', name: 'Rising Star', req: '3+ Qualifying Referrals', icon: 'fa-star', color: 'text-blue-600 bg-blue-50 border-blue-200' },
+            { id: 'pro', name: 'Pro', req: '5+ Qualifying Referrals', icon: 'fa-bolt', color: 'text-indigo-600 bg-indigo-50 border-indigo-200' },
+            { id: 'elite', name: 'Elite', req: '10+ Referrals (Main Task)', icon: 'fa-gem', color: 'text-purple-600 bg-purple-50 border-purple-200' },
+            { id: 'champion', name: 'Champion', req: '25+ Qualifying Referrals', icon: 'fa-medal', color: 'text-orange-600 bg-orange-50 border-orange-200' },
+            { id: 'top_100', name: 'Top 100', req: 'Verified Rank #1–#100', icon: 'fa-award', color: 'text-yellow-700 bg-yellow-50 border-yellow-300' },
+            { id: 'top_10', name: 'Top 10', req: 'Verified Rank #1–#10', icon: 'fa-crown', color: 'text-amber-700 bg-amber-100 border-amber-300' },
+            { id: 'nexite_legend', name: 'Nexite Legend', req: 'Rank #1 or 50+ Verified', icon: 'fa-trophy', color: 'text-red-600 bg-red-50 border-red-200' }
+        ];
+
+        let currentUser = null;
+        let currentProfile = null;
+        let currentRank = null;
+        let campaignConfig = {
+            enabled: true, targetReferrals: 10, qualifyingCriteria: 'first_tool_use',
+            startDate: null, endDate: null, budgetInr: 0, rewardTiers: [],
+            claimRules: 'All rewards are subject to verification by Nexite Admin.',
+            bonusTaskEnabled: false
+        };
+        let leaderboardCache = [];
+        let emailMode = 'login';
+        let celebratedOnce = false;
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.innerText = msg;
+            t.classList.remove('hidden');
+            clearTimeout(window._tt);
+            window._tt = setTimeout(() => t.classList.add('hidden'), 3200);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
+        }
+
+        // Auth Modal Controls
+        window.showAuthModal = (msg) => {
+            document.getElementById('authSubtitle').innerText = msg || 'Sign in to participate in NEXITE TOP 100.';
+            document.getElementById('authModal').classList.remove('hidden');
+            document.getElementById('authError').classList.add('hidden');
+            window.resetPhoneAuth();
+        };
+        window.hideAuthModal = () => document.getElementById('authModal').classList.add('hidden');
+        function showAuthError(msg) {
+            document.getElementById('authErrorText').innerText = msg;
+            document.getElementById('authError').classList.remove('hidden');
+        }
+        window.setAuthType = (type) => {
+            const isEmail = type === 'email';
+            document.getElementById('tabEmailAuth').className = isEmail ? 'flex-1 pb-2.5 text-center font-bold text-blue-600 border-b-2 border-blue-600' : 'flex-1 pb-2.5 text-center font-bold text-gray-500';
+            document.getElementById('tabPhoneAuth').className = !isEmail ? 'flex-1 pb-2.5 text-center font-bold text-blue-600 border-b-2 border-blue-600' : 'flex-1 pb-2.5 text-center font-bold text-gray-500';
+            document.getElementById('emailAuthContainer').classList.toggle('hidden', !isEmail);
+            document.getElementById('phoneAuthContainer').classList.toggle('hidden', isEmail);
+            if (!isEmail && !window.recaptchaVerifier) {
+                window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', { size: 'invisible' });
+            }
+        };
+        window.setEmailMode = (mode) => {
+            emailMode = mode;
+            const isReg = mode === 'register';
+            document.getElementById('subTabLogin').className = !isReg ? 'text-blue-600 font-bold underline' : 'text-gray-500 font-bold';
+            document.getElementById('subTabRegister').className = isReg ? 'text-blue-600 font-bold underline' : 'text-gray-500 font-bold';
+            document.getElementById('nameField').classList.toggle('hidden', !isReg);
+            document.getElementById('authName').required = isReg;
+            document.getElementById('authSubmitBtn').innerText = isReg ? 'Create Account' : 'Log in';
+        };
+        window.loginWithGoogle = async () => {
+            try { await signInWithPopup(auth, googleProvider); window.hideAuthModal(); }
+            catch (e) { showAuthError(e.message.replace('Firebase: ', '')); }
+        };
+        window.sendOtp = async () => {
+            const p = document.getElementById('phoneNumber').value.trim();
+            if (p.length !== 10) return showAuthError('Enter a valid 10-digit mobile number.');
+            try {
+                window.confirmationResult = await signInWithPhoneNumber(auth, '+91' + p, window.recaptchaVerifier);
+                document.getElementById('phoneEnterSection').classList.add('hidden');
+                document.getElementById('otpVerifySection').classList.remove('hidden');
+            } catch { showAuthError('OTP failed. Check Firebase authorized domains.'); }
+        };
+        window.verifyOtp = async () => {
+            try { await window.confirmationResult.confirm(document.getElementById('otpCode').value.trim()); window.hideAuthModal(); }
+            catch { showAuthError('Invalid OTP.'); }
+        };
+        window.resetPhoneAuth = () => {
+            document.getElementById('otpCode').value = '';
+            document.getElementById('phoneEnterSection').classList.remove('hidden');
+            document.getElementById('otpVerifySection').classList.add('hidden');
+        };
+        document.getElementById('authForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('authEmail').value.trim().toLowerCase();
+            const pass = document.getElementById('authPassword').value;
+            try {
+                if (emailMode === 'register') {
+                    const name = document.getElementById('authName').value.trim();
+                    const cred = await createUserWithEmailAndPassword(auth, email, pass);
+                    await updateProfile(cred.user, { displayName: name });
+                } else {
+                    await signInWithEmailAndPassword(auth, email, pass);
+                }
+                window.hideAuthModal();
+            } catch (err) { showAuthError(err.message.replace('Firebase: ', '')); }
+        });
+        window.logoutUser = async () => { await signOut(auth); };
+
+        window.handleJoinClick = (e) => {
+            if (!currentUser) {
+                e.preventDefault();
+                window.showAuthModal('Log in to get your referral link and join NEXITE TOP 100.');
+            }
+        };
+
+        // Load Official Config from Firestore
+        async function loadCampaignConfig() {
+            try {
+                const snap = await getDoc(doc(db, "campaignConfig", "top100"));
+                if (snap.exists()) campaignConfig = { ...campaignConfig, ...snap.data() };
+            } catch (e) { console.warn("Config read fallback:", e); }
+
+            const target = campaignConfig.targetReferrals || 10;
+            document.getElementById('heroTargetCount').innerText = target;
+            document.getElementById('dashTargetCount').innerText = target;
+            document.getElementById('dashTargetInline').innerText = target;
+
+            const startStr = campaignConfig.startDate ? new Date(campaignConfig.startDate).toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' }) : 'Live Now';
+            const endStr = campaignConfig.endDate ? new Date(campaignConfig.endDate).toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' }) : 'Announced Soon';
+            document.getElementById('heroDates').innerText = `${startStr} – ${endStr}`;
+
+            document.getElementById('campaignPausedBanner').classList.toggle('hidden', campaignConfig.enabled !== false);
+
+            const criteriaDesc = {
+                first_tool_use: 'Your friend signs up with your link and uses any AI tool on Nexite AI to qualify.',
+                verified_signup: 'Your friend creates a verified Nexite AI account using your invite link.',
+                manual_review: 'Your friend signs up via your link and is verified by the Nexite Admin team.'
+            };
+            document.getElementById('overviewQualifyText').innerText = criteriaDesc[campaignConfig.qualifyingCriteria] || criteriaDesc.first_tool_use;
+
+            // Render Configured Rewards (Never invent amounts)
+            const grid = document.getElementById('rewardsGrid');
+            const tiers = Array.isArray(campaignConfig.rewardTiers) ? campaignConfig.rewardTiers : [];
+            if (!tiers.length) {
+                grid.innerHTML = `<div class="col-span-3 bg-gray-50 border border-gray-200 rounded-2xl p-6 text-center text-sm text-gray-600 font-medium">Official reward tiers will appear here once configured by Nexite Admin.</div>`;
+            } else {
+                grid.innerHTML = tiers.map(t => `
+                    <div class="bg-gray-50 rounded-2xl p-6 border border-gray-200">
+                        <span class="inline-block text-xs font-extrabold uppercase px-2.5 py-1 rounded-full bg-blue-100 text-blue-700 mb-3">${escapeHtml(t.tierLabel)}</span>
+                        <h3 class="text-xl font-extrabold text-gray-900 mb-1">${escapeHtml(t.rewardDisplay)}</h3>
+                        <p class="text-xs text-gray-600 font-medium">${escapeHtml(t.eligibility || 'Subject to official verification.')}</p>
+                    </div>
+                `).join('');
+            }
+
+            const extra = document.getElementById('extraRulesContainer');
+            if (campaignConfig.claimRules || (campaignConfig.bonusTaskEnabled && campaignConfig.bonusTaskDisclosure)) {
+                extra.classList.remove('hidden');
+                extra.innerHTML = (campaignConfig.claimRules ? `<strong>Claim Rules:</strong> ${escapeHtml(campaignConfig.claimRules)}` : '') +
+                    (campaignConfig.bonusTaskEnabled && campaignConfig.bonusTaskDisclosure ? `<br><br><strong>Optional Bonus Offer Terms:</strong> ${escapeHtml(campaignConfig.bonusTaskDisclosure)}` : '');
+            }
+        }
+
+        // Load Real Top 100 Leaderboard from Firestore
         async function loadLeaderboard() {
-            const q = query(collection(db, "users"), orderBy("referrals", "desc"), limit(10));
-            const querySnapshot = await getDocs(q);
+            const top3Grid = document.getElementById('top3Grid');
             const body = document.getElementById('leaderboardBody');
-            body.innerHTML = "";
-            querySnapshot.forEach((doc, index) => {
-                const user = doc.data();
-                body.innerHTML += `
-                    <div class="flex justify-between items-center p-4 bg-gray-900 rounded-lg border border-gray-700">
-                        <span class="font-bold">${index + 1}. ${user.name || 'User'}</span>
-                        <span class="bg-blue-600 px-3 py-1 rounded-full text-sm font-bold">${user.referrals || 0} Invites</span>
+            try {
+                const q = query(collection(db, "users"), where("qualifiedReferrals", ">", 0), orderBy("qualifiedReferrals", "desc"), limit(100));
+                const snap = await getDocs(q);
+                leaderboardCache = snap.docs.map((d, idx) => {
+                    const u = d.data();
+                    return {
+                        rank: idx + 1,
+                        uid: d.id,
+                        name: u.name || 'Nexite Creator',
+                        photoURL: u.photoURL || '',
+                        qualified: u.qualifiedReferrals || 0
+                    };
+                });
+
+                document.getElementById('leaderboardCountLabel').innerText = `${leaderboardCache.length} Ranked Participants`;
+
+                if (!leaderboardCache.length) {
+                    top3Grid.innerHTML = '';
+                    body.innerHTML = `<tr><td colspan="3" class="py-12 text-center text-gray-500 font-medium">No verified referrals yet. Be the first to take #1 on the NEXITE TOP 100 leaderboard!</td></tr>`;
+                    return;
+                }
+
+                const podiumMeta = [
+                    { cls: 'podium-gold', badge: 'bg-yellow-500 text-white', label: '#1 GOLD', icon: 'fa-crown' },
+                    { cls: 'podium-silver', badge: 'bg-slate-500 text-white', label: '#2 SILVER', icon: 'fa-medal' },
+                    { cls: 'podium-bronze', badge: 'bg-orange-600 text-white', label: '#3 BRONZE', icon: 'fa-award' }
+                ];
+                top3Grid.innerHTML = leaderboardCache.slice(0, 3).map((r, i) => {
+                    const m = podiumMeta[i];
+                    return `
+                        <div class="rounded-3xl border-2 p-6 text-center shadow-md ${m.cls}">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full ${m.badge} mb-4"><i class="fas ${m.icon}"></i> ${m.label}</span>
+                            <img src="${escapeHtml(r.photoURL || 'https://www.svgrepo.com/show/5125/avatar.svg')}" onerror="this.src='https://www.svgrepo.com/show/5125/avatar.svg'" class="w-16 h-16 rounded-full mx-auto object-cover border-4 border-white shadow mb-3" alt="">
+                            <h3 class="font-extrabold text-lg text-gray-900 truncate">${escapeHtml(r.name)}</h3>
+                            <div class="text-2xl font-extrabold text-gray-900 mt-1">${r.qualified}</div>
+                            <div class="text-xs font-bold text-gray-600">Qualifying Referrals</div>
+                        </div>
+                    `;
+                }).join('');
+
+                body.innerHTML = leaderboardCache.map(r => {
+                    const isMe = currentUser && r.uid === currentUser.uid;
+                    return `
+                        <tr class="${isMe ? 'bg-blue-50/70 font-bold' : 'hover:bg-gray-50'} transition">
+                            <td class="py-3.5 px-6 font-extrabold ${r.rank <= 3 ? 'text-yellow-600' : 'text-gray-700'}">#${r.rank}</td>
+                            <td class="py-3.5 px-6">
+                                <div class="flex items-center gap-3">
+                                    <img src="${escapeHtml(r.photoURL || 'https://www.svgrepo.com/show/5125/avatar.svg')}" onerror="this.src='https://www.svgrepo.com/show/5125/avatar.svg'" class="w-8 h-8 rounded-full object-cover border border-gray-200" alt="">
+                                    <span class="text-gray-900 font-semibold">${escapeHtml(r.name)} ${isMe ? '<span class="ml-1.5 text-[10px] bg-blue-600 text-white px-2 py-0.5 rounded-full">YOU</span>' : ''}</span>
+                                </div>
+                            </td>
+                            <td class="py-3.5 px-6 text-right font-extrabold text-blue-600">${r.qualified}</td>
+                        </tr>
+                    `;
+                }).join('');
+            } catch (e) {
+                console.error(e);
+                body.innerHTML = `<tr><td colspan="3" class="py-10 text-center text-gray-500">Leaderboard loading failed. Ensure Firestore rules allow reading leaderboard data.</td></tr>`;
+            }
+        }
+
+        // Load Logged-in User Dashboard & History
+        async function loadUserDashboard() {
+            if (!currentUser) return;
+            const userRef = doc(db, "users", currentUser.uid);
+            let snap = await getDoc(userRef);
+
+            if (!snap.exists()) {
+                const code = makeReferralCode(currentUser.uid);
+                const newData = {
+                    bgUses: 0, compressUses: 0, editUses: 0, convertUses: 0, isPro: false,
+                    email: currentUser.email || '', name: currentUser.displayName || 'Nexite User',
+                    photoURL: currentUser.photoURL || '', referralCode: code,
+                    referralCount: 0, qualifiedReferrals: 0, pendingReferrals: 0
+                };
+                await setDoc(userRef, newData);
+                await setDoc(doc(db, "referralCodes", code), { uid: currentUser.uid });
+                currentProfile = newData;
+
+                // Lock referral attribution if landed directly on refer.html?ref=
+                const rawRef = getStoredRefCode();
+                if (rawRef && rawRef.toUpperCase() !== code) {
+                    const codeDoc = await getDoc(doc(db, "referralCodes", rawRef.toUpperCase()));
+                    const referrerUid = codeDoc.exists() ? codeDoc.data().uid : null;
+                    if (referrerUid && referrerUid !== currentUser.uid) {
+                        await setDoc(doc(db, "referrals", currentUser.uid), {
+                            referrerUid, referrerCode: rawRef.toUpperCase(),
+                            referredUid: currentUser.uid, referredName: newData.name,
+                            referredEmail: newData.email, status: 'pending',
+                            createdAt: serverTimestamp(), qualifiedAt: null
+                        });
+                        await updateDoc(doc(db, "users", referrerUid), { pendingReferrals: increment(1) }).catch(() => {});
+                    }
+                    localStorage.removeItem('referred_by');
+                    document.cookie = 'nexite_ref=; path=/; max-age=0';
+                }
+            } else {
+                currentProfile = snap.data();
+                if (!currentProfile.referralCode) {
+                    const code = makeReferralCode(currentUser.uid);
+                    currentProfile.referralCode = code;
+                    await updateDoc(userRef, { referralCode: code, photoURL: currentUser.photoURL || '' }).catch(() => {});
+                    await setDoc(doc(db, "referralCodes", code), { uid: currentUser.uid }).catch(() => {});
+                }
+            }
+
+            // Fetch referral history for this referrer
+            const refQuery = query(collection(db, "referrals"), where("referrerUid", "==", currentUser.uid), limit(50));
+            const refSnap = await getDocs(refQuery);
+            const history = refSnap.docs.map(d => ({ id: d.id, ...d.data() }))
+                .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+
+            const qualified = currentProfile.qualifiedReferrals || 0;
+            const pending = history.filter(h => h.status === 'pending').length;
+            const target = campaignConfig.targetReferrals || 10;
+            const pct = Math.min(100, Math.round((qualified / target) * 100));
+
+            const myEntry = leaderboardCache.find(r => r.uid === currentUser.uid);
+            currentRank = myEntry ? myEntry.rank : null;
+            const rankLabel = currentRank ? `#${currentRank}` : 'Unranked';
+
+            document.getElementById('dashQualifiedCount').innerText = qualified;
+            document.getElementById('statSuccessful').innerText = qualified;
+            document.getElementById('statPending').innerText = pending;
+            document.getElementById('statRank').innerText = rankLabel;
+            document.getElementById('dashProgressBar').style.width = `${pct}%`;
+            document.getElementById('heroProgressBar').style.width = `${pct}%`;
+            document.getElementById('heroProgressLabel').innerText = `${qualified}/${target} Verified (${rankLabel})`;
+            document.getElementById('referralLinkInput').value = `https://nexiteai.in/?ref=${currentProfile.referralCode}`;
+
+            document.getElementById('myRankBanner').classList.remove('hidden');
+            document.getElementById('myBannerRank').innerText = rankLabel;
+            document.getElementById('myBannerName').innerText = currentProfile.name || currentUser.displayName || 'You';
+            document.getElementById('myBannerCount').innerText = qualified;
+
+            // Main Task Completion (10/10)
+            if (qualified >= target) {
+                document.getElementById('taskCompletedBanner').classList.remove('hidden');
+                const pill = document.getElementById('mainTaskStatusPill');
+                pill.innerText = 'Completed ✓';
+                pill.className = 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-green-100 text-green-700 border border-green-300';
+                if (!celebratedOnce) { celebratedOnce = true; runConfetti(); }
+                if (campaignConfig.bonusTaskEnabled) {
+                    document.getElementById('bonusTaskCard').classList.remove('hidden');
+                    document.getElementById('bonusTaskTitle').innerText = campaignConfig.bonusTaskTitle || 'Optional Bonus Milestone';
+                    document.getElementById('bonusTaskDesc').innerText = campaignConfig.bonusTaskDescription || '';
+                }
+            }
+
+            // Existing Reward Claim Check
+            const claimSnap = await getDoc(doc(db, "rewardClaims", `${currentUser.uid}_main_10`));
+            if (claimSnap.exists()) {
+                const cl = claimSnap.data();
+                const box = document.getElementById('userRewardStatusBox');
+                box.classList.remove('hidden');
+                box.innerHTML = `<strong>Your Reward Claim Status:</strong> <span class="uppercase font-extrabold text-blue-700">${escapeHtml(cl.status)}</span>` +
+                    (cl.payoutRef ? ` &bull; Payout Ref: <code>${escapeHtml(cl.payoutRef)}</code>` : '');
+                const btn = document.getElementById('claimMainRewardBtn');
+                btn.innerText = `Claim: ${cl.status.toUpperCase()}`;
+                btn.disabled = true;
+                btn.classList.add('opacity-75', 'cursor-not-allowed');
+            }
+
+            // Render Referral History
+            const histEl = document.getElementById('referralHistoryList');
+            const badgeStyle = {
+                qualified: 'bg-green-100 text-green-700 border-green-200',
+                pending: 'bg-yellow-100 text-yellow-700 border-yellow-200',
+                rejected: 'bg-red-100 text-red-700 border-red-200'
+            };
+            histEl.innerHTML = history.length ? history.map(h => `
+                <div class="flex items-center justify-between bg-gray-50 border border-gray-200 rounded-xl px-4 py-3">
+                    <div class="min-w-0">
+                        <div class="text-sm font-bold text-gray-900 truncate">${escapeHtml(h.referredName || 'Nexite User')}</div>
+                        <div class="text-[11px] text-gray-500">${h.createdAt?.toDate ? h.createdAt.toDate().toLocaleDateString('en-IN') : ''}</div>
+                    </div>
+                    <span class="text-[11px] font-extrabold uppercase px-2.5 py-1 rounded-full border ${badgeStyle[h.status] || badgeStyle.pending}">${escapeHtml(h.status)}</span>
+                </div>
+            `).join('') : '<p class="text-sm text-gray-500 text-center py-6">No referrals recorded yet. Share your link to start inviting.</p>';
+
+            // Render 8 Badges
+            const earned = new Set();
+            if (qualified >= 1) earned.add('starter');
+            if (qualified >= 3) earned.add('rising_star');
+            if (qualified >= 5) earned.add('pro');
+            if (qualified >= 10) earned.add('elite');
+            if (qualified >= 25) earned.add('champion');
+            if (currentRank && currentRank <= 100 && qualified > 0) earned.add('top_100');
+            if (currentRank && currentRank <= 10 && qualified > 0) earned.add('top_10');
+            if ((currentRank === 1 && qualified > 0) || qualified >= 50) earned.add('nexite_legend');
+
+            document.getElementById('earnedBadgeSummary').innerText = `${earned.size} / ${BADGE_DEFS.length} Unlocked`;
+            document.getElementById('badgesGrid').innerHTML = BADGE_DEFS.map(b => {
+                const ok = earned.has(b.id);
+                return `
+                    <div class="rounded-2xl border p-4 text-center transition ${ok ? b.color + ' shadow-sm' : 'bg-gray-50 border-gray-200 opacity-55 grayscale'}">
+                        <div class="text-2xl mb-2"><i class="fas ${b.icon}"></i></div>
+                        <div class="font-extrabold text-sm text-gray-900">${b.name}</div>
+                        <div class="text-[11px] text-gray-600 font-medium mt-0.5">${b.req}</div>
+                        <div class="mt-2 text-[10px] font-extrabold uppercase ${ok ? 'text-green-700' : 'text-gray-400'}">${ok ? 'Unlocked ✓' : 'Locked'}</div>
                     </div>
                 `;
+            }).join('');
+        }
+
+        // Sharing Controls
+        function getSharePayload() {
+            const link = document.getElementById('referralLinkInput').value;
+            const text = `Join Nexite and participate in the NEXITE TOP 100 campaign! Explore Nexite using my invite link: ${link}`;
+            return { link, text };
+        }
+        window.copyReferralLink = async () => {
+            try { await navigator.clipboard.writeText(getSharePayload().link); showToast('Referral link copied!'); }
+            catch { showToast('Select and copy the link manually.'); }
+        };
+        window.shareWhatsApp = () => window.open(`https://wa.me/?text=${encodeURIComponent(getSharePayload().text)}`, '_blank');
+        window.shareTelegram = () => {
+            const { link, text } = getSharePayload();
+            window.open(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`, '_blank');
+        };
+        window.shareNative = async () => {
+            const { link, text } = getSharePayload();
+            if (navigator.share) { try { await navigator.share({ title: 'NEXITE TOP 100', text, url: link }); } catch {} }
+            else window.copyReferralLink();
+        };
+
+        // Submit Reward Claim (Duplicate Prevented via fixed doc ID)
+        window.submitRewardClaim = async () => {
+            if (!currentUser || !currentProfile) return;
+            const target = campaignConfig.targetReferrals || 10;
+            if ((currentProfile.qualifiedReferrals || 0) < target) return showToast(`Complete ${target} verified referrals first.`);
+            const contact = prompt('Enter your UPI ID or verified contact for reward payout verification:');
+            if (!contact || !contact.trim()) return;
+            try {
+                const claimRef = doc(db, "rewardClaims", `${currentUser.uid}_main_10`);
+                const existing = await getDoc(claimRef);
+                if (existing.exists()) return showToast('Claim already submitted.');
+                await setDoc(claimRef, {
+                    uid: currentUser.uid,
+                    displayName: currentProfile.name || currentUser.displayName || 'User',
+                    email: currentUser.email || '',
+                    qualifiedReferrals: currentProfile.qualifiedReferrals || 0,
+                    milestone: 'main_10',
+                    payoutContact: contact.trim().slice(0, 80),
+                    status: 'pending',
+                    payoutRef: '',
+                    createdAt: serverTimestamp()
+                });
+                showToast('Reward claim submitted for admin verification!');
+                await loadUserDashboard();
+            } catch (e) { showToast('Claim failed. Check Firestore rules.'); }
+        };
+
+        // Shareable Referral Card + QR Code
+        window.openShareCardModal = () => {
+            if (!currentProfile) return;
+            document.getElementById('shareCardModal').classList.remove('hidden');
+            const canvas = document.getElementById('referralCardCanvas');
+            const ctx = canvas.getContext('2d');
+            const link = document.getElementById('referralLinkInput').value;
+            const name = currentProfile.name || currentUser.displayName || 'Nexite Creator';
+            const count = currentProfile.qualifiedReferrals || 0;
+            const rankText = currentRank ? `#${currentRank}` : 'Competitor';
+
+            const bg = ctx.createLinearGradient(0, 0, 900, 520);
+            bg.addColorStop(0, '#0f172a'); bg.addColorStop(0.55, '#1e3a8a'); bg.addColorStop(1, '#4c1d95');
+            ctx.fillStyle = bg; ctx.fillRect(0, 0, 900, 520);
+            ctx.strokeStyle = '#facc15'; ctx.lineWidth = 4; ctx.strokeRect(20, 20, 860, 480);
+
+            ctx.fillStyle = '#facc15'; ctx.font = 'bold 20px sans-serif'; ctx.fillText('NEXITE AI  •  OFFICIAL CAMPAIGN', 56, 78);
+            ctx.fillStyle = '#ffffff'; ctx.font = '900 48px sans-serif'; ctx.fillText('NEXITE TOP 100', 56, 138);
+            ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 20px sans-serif'; ctx.fillText('INVITE. COMPETE. WIN.', 56, 172);
+
+            ctx.fillStyle = 'rgba(255,255,255,0.1)'; ctx.fillRect(56, 205, 520, 170);
+            ctx.fillStyle = '#93c5fd'; ctx.font = 'bold 16px sans-serif'; ctx.fillText('PARTICIPANT', 80, 240);
+            ctx.fillStyle = '#ffffff'; ctx.font = '800 32px sans-serif'; ctx.fillText(name.slice(0, 24), 80, 282);
+            ctx.fillStyle = '#fde047'; ctx.font = 'bold 22px sans-serif'; ctx.fillText(`Verified Referrals: ${count}`, 80, 330);
+            ctx.fillStyle = '#ffffff'; ctx.fillText(`Rank: ${rankText}`, 340, 330);
+            ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 18px monospace'; ctx.fillText(link, 56, 445);
+
+            const holder = document.getElementById('hiddenQrHolder');
+            holder.innerHTML = '';
+            new QRCode(holder, { text: link, width: 210, height: 210 });
+            setTimeout(() => {
+                const qr = holder.querySelector('canvas');
+                if (qr) {
+                    ctx.fillStyle = '#ffffff'; ctx.fillRect(622, 145, 224, 224);
+                    ctx.drawImage(qr, 629, 152, 210, 210);
+                    ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 15px sans-serif'; ctx.fillText('SCAN TO JOIN', 678, 396);
+                }
+            }, 80);
+        };
+        window.downloadReferralCard = () => {
+            const a = document.createElement('a');
+            a.download = 'Nexite_Top_100_Card.png';
+            a.href = document.getElementById('referralCardCanvas').toDataURL('image/png');
+            a.click();
+        };
+        window.shareReferralCardFile = () => {
+            const canvas = document.getElementById('referralCardCanvas');
+            canvas.toBlob(async (blob) => {
+                const file = new File([blob], 'Nexite_Top_100_Card.png', { type: 'image/png' });
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    try { await navigator.share({ title: 'NEXITE TOP 100', text: getSharePayload().text, files: [file] }); } catch {}
+                } else { window.downloadReferralCard(); showToast('Card downloaded! Share it from gallery.'); }
             });
+        };
+
+        // ================= BUILT-IN ADMIN PANEL LOGIC =================
+        function isAdmin() {
+            return currentUser && currentUser.email && currentUser.email.toLowerCase() === ADMIN_EMAIL;
         }
-        loadLeaderboard();
-        window.copyLink = () => {
-            const copyText = document.getElementById("refLink");
-            copyText.select(); document.execCommand("copy");
-            alert("Copied! Share on WhatsApp & Insta Stories now!");
+        window.openAdminModal = async () => {
+            if (!isAdmin()) return showToast('Admin access denied.');
+            document.getElementById('adminModal').classList.remove('hidden');
+            // Fill Config form
+            document.getElementById('cfgEnabled').checked = campaignConfig.enabled !== false;
+            document.getElementById('cfgStart').value = campaignConfig.startDate || '';
+            document.getElementById('cfgEnd').value = campaignConfig.endDate || '';
+            document.getElementById('cfgTarget').value = campaignConfig.targetReferrals || 10;
+            document.getElementById('cfgCriteria').value = campaignConfig.qualifyingCriteria || 'first_tool_use';
+            document.getElementById('cfgBudget').value = campaignConfig.budgetInr || 0;
+            document.getElementById('cfgTiersJson').value = JSON.stringify(campaignConfig.rewardTiers || [], null, 2);
+            document.getElementById('cfgClaimRules').value = campaignConfig.claimRules || '';
+            document.getElementById('cfgBonusEnabled').checked = !!campaignConfig.bonusTaskEnabled;
+            document.getElementById('cfgBonusTitle').value = campaignConfig.bonusTaskTitle || '';
+            document.getElementById('cfgBonusDesc').value = campaignConfig.bonusTaskDescription || '';
+            document.getElementById('cfgBonusDisclosure').value = campaignConfig.bonusTaskDisclosure || '';
+            await loadAdminTables();
+        };
+        window.switchAdminTab = (tab) => {
+            document.getElementById('adminConfigForm').classList.toggle('hidden', tab !== 'cfg');
+            document.getElementById('adminRefsSection').classList.toggle('hidden', tab !== 'refs');
+            document.getElementById('adminClaimsSection').classList.toggle('hidden', tab !== 'claims');
+            ['cfg', 'refs', 'claims'].forEach(t => {
+                document.getElementById(`adTab-${t}`).className = t === tab
+                    ? 'px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold bg-blue-600 text-white'
+                    : 'px-3.5 py-2 rounded-xl text-xs md:text-sm font-bold bg-gray-100 text-gray-700';
+            });
+        };
+        document.getElementById('adminConfigForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!isAdmin()) return;
+            let rewardTiers = [];
+            try { rewardTiers = JSON.parse(document.getElementById('cfgTiersJson').value || '[]'); }
+            catch { return alert('Invalid JSON in Reward Tiers.'); }
+            await setDoc(doc(db, "campaignConfig", "top100"), {
+                enabled: document.getElementById('cfgEnabled').checked,
+                startDate: document.getElementById('cfgStart').value || null,
+                endDate: document.getElementById('cfgEnd').value || null,
+                targetReferrals: Number(document.getElementById('cfgTarget').value) || 10,
+                qualifyingCriteria: document.getElementById('cfgCriteria').value,
+                budgetInr: Number(document.getElementById('cfgBudget').value) || 0,
+                rewardTiers,
+                claimRules: document.getElementById('cfgClaimRules').value.trim(),
+                bonusTaskEnabled: document.getElementById('cfgBonusEnabled').checked,
+                bonusTaskTitle: document.getElementById('cfgBonusTitle').value.trim(),
+                bonusTaskDescription: document.getElementById('cfgBonusDesc').value.trim(),
+                bonusTaskDisclosure: document.getElementById('cfgBonusDisclosure').value.trim(),
+                updatedAt: serverTimestamp()
+            }, { merge: true });
+            showToast('Campaign configuration updated!');
+            await loadCampaignConfig();
+        });
+
+        async function loadAdminTables() {
+            const [rSnap, cSnap] = await Promise.all([
+                getDocs(query(collection(db, "referrals"), limit(100))),
+                getDocs(query(collection(db, "rewardClaims"), limit(100)))
+            ]);
+            document.getElementById('adminRefsBody').innerHTML = rSnap.docs.map(d => {
+                const r = d.data();
+                return `<tr>
+                    <td class="py-2.5 px-3 font-bold">${escapeHtml(r.referrerCode)}</td>
+                    <td class="py-2.5 px-3">${escapeHtml(r.referredName)}<div class="text-[10px] text-gray-500">${escapeHtml(r.referredEmail)}</div></td>
+                    <td class="py-2.5 px-3 uppercase font-bold">${escapeHtml(r.status)}</td>
+                    <td class="py-2.5 px-3 text-right space-x-1">
+                        <button onclick="window.adminSetRef('${d.id}','qualified')" class="bg-green-600 text-white px-2 py-1 rounded font-bold">Verify</button>
+                        <button onclick="window.adminSetRef('${d.id}','rejected')" class="bg-red-600 text-white px-2 py-1 rounded font-bold">Reject</button>
+                    </td>
+                </tr>`;
+            }).join('') || '<tr><td colspan="4" class="py-6 text-center text-gray-500">No referrals yet.</td></tr>';
+
+            document.getElementById('adminClaimsBody').innerHTML = cSnap.docs.map(d => {
+                const c = d.data();
+                return `<tr>
+                    <td class="py-2.5 px-3 font-bold">${escapeHtml(c.displayName)} (${c.qualifiedReferrals})</td>
+                    <td class="py-2.5 px-3 font-mono">${escapeHtml(c.payoutContact)}</td>
+                    <td class="py-2.5 px-3 uppercase font-bold">${escapeHtml(c.status)} ${c.payoutRef ? `(${escapeHtml(c.payoutRef)})` : ''}</td>
+                    <td class="py-2.5 px-3 text-right space-x-1">
+                        <button onclick="window.adminSetClaim('${d.id}','approved')" class="bg-blue-600 text-white px-2 py-1 rounded font-bold">Approve</button>
+                        <button onclick="window.adminSetClaim('${d.id}','paid')" class="bg-green-600 text-white px-2 py-1 rounded font-bold">Paid</button>
+                        <button onclick="window.adminSetClaim('${d.id}','rejected')" class="bg-red-600 text-white px-2 py-1 rounded font-bold">Reject</button>
+                    </td>
+                </tr>`;
+            }).join('') || '<tr><td colspan="4" class="py-6 text-center text-gray-500">No claims yet.</td></tr>';
         }
+
+        window.adminSetRef = async (refId, newStatus) => {
+            if (!isAdmin()) return;
+            await runTransaction(db, async (tx) => {
+                const rRef = doc(db, "referrals", refId);
+                const snap = await tx.get(rRef);
+                if (!snap.exists()) return;
+                const old = snap.data();
+                if (old.status === newStatus) return;
+                const uRef = doc(db, "users", old.referrerUid);
+                const updates = {};
+                if (old.status !== 'qualified' && newStatus === 'qualified') {
+                    updates.qualifiedReferrals = increment(1);
+                    updates.referralCount = increment(1);
+                    if (old.status === 'pending') updates.pendingReferrals = increment(-1);
+                } else if (old.status === 'qualified' && newStatus === 'rejected') {
+                    updates.qualifiedReferrals = increment(-1);
+                    updates.referralCount = increment(-1);
+                } else if (old.status === 'pending' && newStatus === 'rejected') {
+                    updates.pendingReferrals = increment(-1);
+                }
+                tx.update(rRef, { status: newStatus, qualifiedAt: newStatus === 'qualified' ? serverTimestamp() : null });
+                if (Object.keys(updates).length) tx.update(uRef, updates);
+            });
+            showToast(`Referral marked ${newStatus}`);
+            await loadAdminTables();
+            await window.refreshAllData();
+        };
+
+        window.adminSetClaim = async (claimId, status) => {
+            if (!isAdmin()) return;
+            let payoutRef = '';
+            if (status === 'paid') {
+                payoutRef = prompt('Enter UPI/Transaction Ref ID:') || '';
+                if (!payoutRef.trim()) return;
+            }
+            await updateDoc(doc(db, "rewardClaims", claimId), { status, payoutRef });
+            showToast(`Claim marked ${status}`);
+            await loadAdminTables();
+        };
+
+        window.exportLeaderboardCsv = () => {
+            const rows = [['Rank', 'UID', 'Name', 'QualifiedReferrals'], ...leaderboardCache.map(r => [r.rank, r.uid, r.name, r.qualified])];
+            const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+            a.download = 'nexite_top100_leaderboard.csv';
+            a.click();
+        };
+
+        // Confetti Animation
+        function runConfetti() {
+            const c = document.getElementById('confettiCanvas');
+            c.classList.remove('hidden');
+            c.width = window.innerWidth; c.height = window.innerHeight;
+            const ctx = c.getContext('2d');
+            const colors = ['#2563eb', '#9333ea', '#facc15', '#16a34a', '#f97316'];
+            const pieces = Array.from({ length: 85 }, () => ({
+                x: Math.random() * c.width, y: Math.random() * -c.height,
+                r: 4 + Math.random() * 6, d: 2 + Math.random() * 4,
+                color: colors[Math.floor(Math.random() * colors.length)]
+            }));
+            let f = 0;
+            (function tick() {
+                ctx.clearRect(0, 0, c.width, c.height);
+                pieces.forEach(p => { p.y += p.d; ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, p.r, p.r * 1.4); });
+                if (++f < 130) requestAnimationFrame(tick); else c.classList.add('hidden');
+            })();
+        }
+
+        window.refreshAllData = async () => {
+            await loadCampaignConfig();
+            await loadLeaderboard();
+            if (currentUser) await loadUserDashboard();
+        };
+
+        onAuthStateChanged(auth, async (user) => {
+            const nav = document.getElementById('navAuthArea');
+            if (user) {
+                currentUser = user;
+                document.getElementById('openAdminBtn').classList.toggle('hidden', !isAdmin());
+                nav.innerHTML = `
+                    <div class="hidden sm:flex items-center gap-2 bg-gray-100 px-3.5 py-1.5 rounded-full border border-gray-200">
+                        <img src="${escapeHtml(user.photoURL || 'https://www.svgrepo.com/show/5125/avatar.svg')}" class="w-6 h-6 rounded-full" onerror="this.src='https://www.svgrepo.com/show/5125/avatar.svg'">
+                        <span class="text-xs font-bold text-gray-800 max-w-[100px] truncate">${escapeHtml(user.displayName || 'User')}</span>
+                    </div>
+                    <button onclick="window.logoutUser()" class="text-gray-500 hover:text-red-500 text-lg" title="Logout"><i class="fas fa-sign-out-alt"></i></button>
+                `;
+                document.getElementById('dashGuestCard').classList.add('hidden');
+                document.getElementById('dashUserArea').classList.remove('hidden');
+            } else {
+                currentUser = null;
+                currentProfile = null;
+                document.getElementById('openAdminBtn').classList.add('hidden');
+                nav.innerHTML = `<button onclick="window.showAuthModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 md:px-5 py-2 rounded-full font-bold transition text-xs md:text-sm shadow-md">Login / Sign Up</button>`;
+                document.getElementById('dashGuestCard').classList.remove('hidden');
+                document.getElementById('dashUserArea').classList.add('hidden');
+                document.getElementById('myRankBanner').classList.add('hidden');
+            }
+            await window.refreshAllData();
+        });
     </script>
 </body>
 </html>
